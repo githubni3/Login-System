@@ -1,0 +1,57 @@
+Step1 -> cookie kaise set kerte hai and read kerte hai
+*************************************
+const express = require('express')
+const cookieParser = require('cookie-parser')
+const app = express()
+app.use(cookieParser());
+
+
+
+app.get('/', (req, res) => {
+    res.cookie("name", "nitin")
+
+    res.send('done')
+})
+
+app.get("/read", (req, res) => {
+    console.log(req.cookies)
+    res.send('read page')
+})
+app.listen(3000);
+***************************************
+
+***************************************
+using bcrypt for encryption and decryption 
+
+find details on docs of bcrypt on npm webstie
+***************************************
+
+***************************************
+using jsonwebtaken for authentication it encrpt the data based on a specific string provided by use
+then we set that string as a cookie which named as taken  
+
+const express = require('express')
+const cookieParser = require('cookie-parser')
+const jwt = require('jsonwebtoken')
+const app = express()
+app.use(cookieParser());
+
+
+
+app.get('/', (req, res) => {
+    
+    let token = jwt.sign({ passward: 'nitin@123' }, 'secretstring'); 
+    res.cookie("token",token)
+
+    res.send('done')
+})
+
+app.get("/read", (req, res) => {
+    let data = jwt.verify(req.cookies.token, 'secretstring');
+    console.log(req.cookies.token)
+    console.log(data);
+    res.send('read page')
+})
+app.listen(3000);
+
+**************************************************************************

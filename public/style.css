@@ -1,0 +1,32 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+background-color: antiquewhite;
+}
+form{
+    width: 20%;
+    margin: auto;
+    border: 1px solid red;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+    background-color: pink;
+
+}
+form>*{
+    display: block;
+    margin-top: 1rem;
+}
+input{
+    padding: 0.5rem 0.2rem;
+}
+button{
+    padding: 0.5rem 0.2rem;
+    background-color: blue;
+    color:white;
+}
